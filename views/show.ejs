@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details - Minecraft Posts</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <h1>POST DETAILS</h1>
+            <p>View and manage your blocky post</p>
+        </div>
+
+        <div class="post-detail fade-in">
+            <div class="meta">
+                <strong>POST ID:</strong> <%= post.id %><br>
+                <strong>USERNAME:</strong> <%= post.username %>
+            </div>
+            
+            <h3 class="user"><%= post.username %></h3>
+            <p class="content"><%= post.content %></p>
+            
+            <div class="actions">
+                <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary">
+                    [EDIT POST]
+                </a>
+                <a href="/posts" class="btn btn-primary">
+                    [BACK TO POSTS]
+                </a>
+                <form method="post" action="/posts/<%=post.id%>?_method=DELETE" style="display: inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this post?')">
+                        [DELETE POST]
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

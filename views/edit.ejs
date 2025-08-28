@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post - Minecraft Posts</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <h1>EDIT POST</h1>
+            <p>Update your blocky post content</p>
+        </div>
+
+        <div class="form-container fade-in">
+            <div class="meta">
+                <strong>POST ID:</strong> <%= post.id %><br>
+                <strong>USERNAME:</strong> <%= post.username %>
+            </div>
+            
+            <form method="post" action="/posts/<%=post.id%>?_method=PATCH">
+                <div class="form-group">
+                    <label for="content">
+                        POST CONTENT:
+                    </label>
+                    <textarea 
+                        id="content"
+                        name="content" 
+                        rows="10" 
+                        class="form-control"
+                        required
+                    ><%= post.content %></textarea>
+                </div>
+                
+                <div class="actions">
+                    <button type="submit" class="btn btn-success">
+                        [UPDATE POST]
+                    </button>
+                    <a href="/posts/<%= post.id %>" class="btn btn-primary">
+                        [BACK TO POST]
+                    </a>
+                    <a href="/posts" class="btn btn-secondary">
+                        [ALL POSTS]
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

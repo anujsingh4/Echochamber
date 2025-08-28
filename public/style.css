@@ -1,0 +1,602 @@
+/* Import Minecraft-style fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1f1f1f 100%);
+    min-height: 100vh;
+    color: #e0e0e0;
+    line-height: 1.6;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Container and layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header styles */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 0;
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    border-radius: 0;
+    border: 4px solid #555;
+    box-shadow: 
+        0 0 0 2px #333,
+        0 0 0 6px #222,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #555, #333, #555);
+    z-index: -1;
+    border-radius: 2px;
+}
+
+.header h1 {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: normal;
+    text-shadow: 
+        2px 2px 0 #333,
+        4px 4px 0 #222,
+        6px 6px 0 #111;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.header p {
+    color: #cccccc;
+    font-size: 1.4rem;
+    font-weight: normal;
+    text-shadow: 1px 1px 0 #333;
+}
+
+/* Post styles */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.post {
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    border-radius: 0;
+    padding: 25px;
+    box-shadow: 
+        0 0 0 2px #555,
+        0 0 0 4px #333,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+    border: 2px solid #666;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        #666 0px,
+        #666 4px,
+        #888 4px,
+        #888 8px
+    );
+}
+
+.post:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 0 0 2px #777,
+        0 0 0 4px #555,
+        0 12px 24px rgba(0, 0, 0, 0.9);
+    border-color: #888;
+}
+
+.post .user {
+    font-family: 'Press Start 2P', cursive;
+    color: #00ff00;
+    font-size: 0.9rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    text-shadow: 1px 1px 0 #333;
+    letter-spacing: 1px;
+}
+
+.post .user::before {
+    content: '>';
+    margin-right: 8px;
+    color: #00ff00;
+    font-weight: normal;
+}
+
+.post .content {
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    word-wrap: break-word;
+    font-weight: normal;
+    text-shadow: 1px 1px 0 #333;
+}
+
+.post .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Button styles - Minecraft block style */
+.btn {
+    font-family: 'Press Start 2P', cursive;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 0;
+    font-size: 0.7rem;
+    font-weight: normal;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    height: 44px;
+    letter-spacing: 1px;
+    text-transform: none;
+    box-shadow: 
+        0 0 0 2px #333,
+        0 0 0 4px #222;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4a4a4a, #3a3a3a);
+    color: #ffffff;
+    border: 2px solid #666;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a5a5a, #4a4a4a);
+    box-shadow: 
+        0 0 0 2px #444,
+        0 0 0 4px #333,
+        0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #5a5a5a, #4a4a4a);
+    color: #ffffff;
+    border: 2px solid #777;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #6a6a6a, #5a5a5a);
+    box-shadow: 
+        0 0 0 2px #555,
+        0 0 0 4px #444,
+        0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #4a2a2a, #3a1a1a);
+    color: #ffffff;
+    border: 2px solid #666;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a3a3a, #4a2a2a);
+    box-shadow: 
+        0 0 0 2px #444,
+        0 0 0 4px #333,
+        0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #2a4a2a, #1a3a1a);
+    color: #ffffff;
+    border: 2px solid #666;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #3a5a3a, #2a4a2a);
+    box-shadow: 
+        0 0 0 2px #444,
+        0 0 0 4px #333,
+        0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Form styles */
+.form-container {
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    border-radius: 0;
+    padding: 40px;
+    box-shadow: 
+        0 0 0 2px #555,
+        0 0 0 4px #333,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+    border: 2px solid #666;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    color: #00ff00;
+    font-weight: normal;
+    font-size: 1.1rem;
+    text-transform: none;
+    letter-spacing: 1px;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 1px 1px 0 #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 18px;
+    border: 3px solid #555;
+    border-radius: 0;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: #2a2a2a;
+    color: #e0e0e0;
+    font-family: 'VT323', monospace;
+    box-shadow: 
+        inset 0 0 0 2px #333,
+        0 0 0 2px #222;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #00ff00;
+    box-shadow: 
+        inset 0 0 0 2px #333,
+        0 0 0 2px #00ff00,
+        0 0 0 4px rgba(0, 255, 0, 0.3);
+    background: #3a3a3a;
+}
+
+.form-control::placeholder {
+    color: #888;
+    font-family: 'VT323', monospace;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 140px;
+    font-family: 'VT323', monospace;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.nav-actions {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.nav-actions .btn {
+    margin: 0 15px;
+    padding: 15px 30px;
+    font-size: 0.8rem;
+    min-width: 180px;
+}
+
+/* Post detail styles */
+.post-detail {
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    border-radius: 0;
+    padding: 40px;
+    box-shadow: 
+        0 0 0 2px #555,
+        0 0 0 4px #333,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+    border: 2px solid #666;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.post-detail .user {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #00ff00;
+    text-transform: none;
+    letter-spacing: 1px;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.post-detail .content {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    color: #e0e0e0;
+    font-weight: normal;
+    font-family: 'VT323', monospace;
+}
+
+.post-detail .meta {
+    color: #cccccc;
+    font-size: 1rem;
+    margin-bottom: 35px;
+    padding: 20px;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    border-radius: 0;
+    border: 2px solid #555;
+    font-family: 'VT323', monospace;
+}
+
+.post-detail .actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Meta information styling */
+.meta {
+    color: #cccccc;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    border-radius: 0;
+    border: 2px solid #555;
+    line-height: 1.6;
+    font-family: 'VT323', monospace;
+}
+
+.meta strong {
+    color: #00ff00;
+    font-weight: normal;
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 30px 20px;
+        margin-bottom: 30px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .posts-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .post {
+        padding: 20px;
+    }
+    
+    .form-container {
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+    
+    .post-detail {
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.6rem;
+        min-width: 90px;
+        height: 40px;
+    }
+    
+    .nav-actions .btn {
+        margin: 10px;
+        padding: 12px 20px;
+        min-width: 160px;
+    }
+    
+    .post .actions {
+        justify-content: center;
+    }
+    
+    .post-detail .actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .post {
+        padding: 15px;
+    }
+    
+    .form-container {
+        padding: 20px 15px;
+    }
+    
+    .post-detail {
+        padding: 20px 15px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.5rem;
+        min-width: 80px;
+        height: 36px;
+    }
+    
+    .post .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .post-detail .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Animation classes */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading states */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Success/error messages */
+.message {
+    padding: 18px 24px;
+    border-radius: 0;
+    margin: 25px 0;
+    font-weight: normal;
+    border: 2px solid;
+    font-family: 'VT323', monospace;
+}
+
+.message.success {
+    background: linear-gradient(135deg, #2a4a2a, #1a3a1a);
+    color: #00ff00;
+    border-color: #00ff00;
+    box-shadow: 0 0 0 2px #333;
+}
+
+.message.error {
+    background: linear-gradient(135deg, #4a2a2a, #3a1a1a);
+    color: #ff6666;
+    border-color: #ff6666;
+    box-shadow: 0 0 0 2px #333;
+}
+
+/* Scrollbar styling - Minecraft style */
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border: 2px solid #555;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4a4a4a, #3a3a3a);
+    border: 2px solid #666;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a5a5a, #4a4a4a);
+}
+
+/* Minecraft-style selection */
+::selection {
+    background: #00ff00;
+    color: #000000;
+}
+
+::-moz-selection {
+    background: #00ff00;
+    color: #000000;
+}
+
+/* Pixel art corner decorations */
+.post::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    background: #666;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        #666 0px,
+        #666 4px,
+        #888 4px,
+        #888 8px
+    );
+}
